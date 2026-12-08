@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firas Fun Learn 🌈</title>
+  <style>
+    :root {
+      --sky-top: #7ee8fa;
+      --sky-bottom: #eec0c6;
+      --card-bg: #ffffff;
+      --sun-yellow: #ffcb3d;
+      --sun-dark: #d99b00;
+      --berry-pink: #ff6b8b;
+      --berry-dark: #d64565;
+      --mint-green: #4cd97b;
+      --mint-dark: #28a754;
+      --ocean-blue: #4ea8de;
+      --ocean-dark: #2b7bb0;
+      --grape-purple: #9b5de5;
+      --text-dark: #2b2d42;
+      --text-muted: #5c6378;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI Rounded', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #fff1a8 100%);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 840px;
+      background: var(--card-bg);
+      border: 6px solid #ffffff;
+      border-radius: 34px;
+      box-shadow: 0 16px 36px rgba(43, 45, 66, 0.15);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Rainbow Top Strip */
+    .rainbow-bar {
+      height: 12px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        #ff6b8b 0%,
+        #ffcb3d 25%,
+        #4cd97b 50%,
+        #4ea8de 75%,
+        #9b5de5 100%
+      );
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+      margin-bottom: 20px;
+    }
+
+    .brand-pill {
+      background: linear-gradient(135deg, #ff6b8b, #ff9671);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 4px 0 #d64565;
+    }
+
+    .star-pill {
+      background: #fff5cc;
+      color: #9e6b00;
+      border: 3px solid var(--sun-yellow);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    /* Start Screen */
+    .hero-box {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .mascot {
+      font-size: 4.5rem;
+      display: inline-block;
+      animation: bounce 2s infinite;
+      margin-bottom: 8px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-title {
+      font-size: 2.3rem;
+      color: var(--grape-purple);
+      text-shadow: 2px 2px 0 #f3e5ff;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .topic-card {
+      background: #f8f9ff;
+      border: 3px solid #dce3f9;
+      border-radius: 22px;
+      padding: 16px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .topic-card.selected {
+      background: #fff8db;
+      border-color: var(--sun-yellow);
+      box-shadow: 0 6px 0 var(--sun-dark);
+      transform: translateY(-3px);
+    }
+
+    .topic-emoji {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .topic-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    /* Chunky Kid-Friendly Buttons */
+    .btn-play {
+      background: var(--mint-green);
+      color: #ffffff;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 999px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--mint-dark);
+      transition: all 0.15s;
+    }
+
+    .btn-play:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-play:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--mint-dark);
+    }
+
+    .btn-back {
+      background: #edf2f7;
+      color: var(--text-dark);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e0;
+    }
+
+    .btn-speak {
+      background: var(--ocean-blue);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ocean-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .btn-speak:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ocean-dark);
+    }
+
+    /* Quest Area */
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6b8b, #ffcb3d, #4cd97b);
+      transition: width 0.4s ease;
+    }
+
+    .question-card {
+      background: #f4f9ff;
+      border: 4px solid #bee3f8;
+      border-radius: 26px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .q-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .answer-btn {
+      background: #ffffff;
+      border: 4px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px 16px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e0;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      background: #fffbeb;
+      border-color: var(--sun-yellow);
+      box-shadow: 0 5px 0 var(--sun-dark);
+      transform: translateY(-2px);
+    }
+
+    .answer-btn.correct {
+      background: #d4f8e1;
+      border-color: var(--mint-green);
+      box-shadow: 0 5px 0 var(--mint-dark);
+      color: #166534;
+    }
+
+    .answer-btn.wrong {
+      background: #ffe4e6;
+      border-color: var(--berry-pink);
+      box-shadow: 0 5px 0 var(--berry-dark);
+      color: #9f1239;
+    }
+
+    .answer-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback-banner {
+      display: none;
+      text-align: center;
+      padding: 16px;
+      border-radius: 20px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .feedback-banner.show {
+      display: block;
+      animation: popIn 0.25s ease;
+    }
+
+    .feedback-banner.good {
+      background: #d4f8e1;
+      color: #166534;
+      border: 3px solid var(--mint-green);
+    }
+
+    .feedback-banner.try {
+      background: #fff5cc;
+      color: #9e6b00;
+      border: 3px solid var(--sun-yellow);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* End Screen */
+    .win-box {
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .trophy {
+      font-size: 5rem;
+      display: inline-block;
+      animation: bounce 1.8s infinite;
+      margin-bottom: 10px;
+    }
+
+    .star-jar {
+      background: #fff8db;
+      border: 4px dashed var(--sun-yellow);
+      border-radius: 24px;
+      padding: 18px;
+      margin: 20px auto;
+      max-width: 480px;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      word-wrap: break-word;
+    }
+
+    @media (max-width: 550px) {
+      .app-shell { padding: 18px; }
+      .hero-title { font-size: 1.8rem; }
+      .q-text { font-size: 1.2rem; }
+      .answer-btn { font-size: 1.05rem; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-shell">
+    <div class="rainbow-bar"></div>
+
+    <header class="top-bar">
+      <div class="brand-pill">🌈 Firas Fun Learn</div>
+      <div class="star-pill">⭐ <span id="starCount">0</span> Stars</div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box">
+        <div class="mascot">🦁</div>
+        <h1 class="hero-title">Welcome to Firas Fun Learn!</h1>
+        <p class="hero-sub">Pick a fun world and collect golden stars! ⭐</p>
+
+        <div class="topic-grid" id="topicGrid">
+          <div class="topic-card selected" data-topic="all">
+            <span class="topic-emoji">🎪</span>
+            <span class="topic-name">All 20 Fun Questions!</span>
+          </div>
+          <div class="topic-card" data-topic="animals">
+            <span class="topic-emoji">🐸</span>
+            <span class="topic-name">Animals & Nature</span>
+          </div>
+          <div class="topic-card" data-topic="colours">
+            <span class="topic-emoji">🎨</span>
+            <span class="topic-name">Colours & Shapes</span>
+          </div>
+          <div class="topic-card" data-topic="feelings">
+            <span class="topic-emoji">🥳</span>
+            <span class="topic-name">Feelings & Actions</span>
